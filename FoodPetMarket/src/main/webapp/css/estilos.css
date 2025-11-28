@@ -1,0 +1,379 @@
+@charset "UTF-8";
+
+/* APLICA BOX-SIZING GLOBALMENTE PARA PREVENIR ERRORES DE TAMAÑO */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------- */
+/* AJUSTES CRÍTICOS PARA ELIMINAR EL ESPACIO BLANCO DEBAJO DEL FOOTER */
+/* ---------------------------------------------------------------- */
+
+/* --- ESTILOS GENERALES (BASE DEL STICKY FOOTER) --- */
+html {
+    height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0; 
+    padding: 0; 
+    background-color: #f9f9f9;
+    color: #333;
+    min-height: 100%;
+}
+
+/* El contenedor principal debe ser un Flexbox vertical y cubrir el viewport */
+main {
+    display: flex; /* Habilitar Flexbox */
+    flex-direction: column; /* Apilar elementos verticalmente */
+    min-height: 100vh; /* Asegura que cubra el 100% de la altura visible del navegador */
+    margin: 0; /* Asegura que MAIN no tenga margen */
+}
+
+/* --- ENCABEZADO --- */
+header {
+    background-color: #f04842;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    gap: 15px;
+    margin-bottom: 0; /* Nuevo: Elimina margen debajo del header si existiera */
+}
+header img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+}
+
+/* --- MENÚ DE NAVEGACIÓN --- */
+nav {
+    background-color: #f6eee0;
+    display: flex; 
+    justify-content: center; 
+    padding: 0.8rem;
+    border-bottom: 2px solid black; 
+    margin-bottom: 0; /* Nuevo: Elimina margen debajo del nav si existiera */
+}
+
+nav a {
+    color: #322f3e;
+    margin: 0 15px; 
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+    display: flex; 
+    align-items: center; 
+    gap: 5px; 
+    padding: 5px 0; 
+}
+
+nav a img[alt="Home Icon"] {
+    width: 25px; 
+    height: 25px;
+}
+
+nav a:hover {
+    color: #ffd700;
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+/* Esta regla es CRUCIAL: flex-grow: 1; asegura que ocupe todo el espacio restante */
+#content {
+    flex-grow: 1; /* Permite que este div crezca y empuje el footer */
+    display: flex; 
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    /* Mantén el padding interno, pero no debería causar el espacio en blanco externo */
+    padding: 2rem; 
+    background-color: #fff;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- SECCIÓN PRINCIPAL --- */
+section {
+    flex: 3;
+}
+article {
+    background-color: #f2f2f2;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+}
+article img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-top: 10px;
+    border: 3px solid #fff;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* --- ASIDE --- */
+aside {
+    flex: 1;
+    background-color: #f8f8f8;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+aside h3 {
+    color: #1e1e2f;
+}
+aside a {
+    color: #2b2b44;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+aside a:hover {
+    color: #ff6600;
+}
+
+/* --- PIE DE PÁGINA --- */
+footer {
+    background-color: #1e1e2f;
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: auto;
+    margin-bottom: 0; /* CRUCIAL: Elimina margen inferior */
+    line-height: 1; /* Nuevo: Previene espacio por altura de línea */
+}
+footer ul {
+    padding: 0;
+    margin: 0 0 10px 0;
+}
+footer li {
+    list-style: none;
+    display: inline-block;
+    margin: 0 15px;
+}
+footer a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+footer a:hover {
+    color: #ffd700;
+}
+
+/* --- RESPONSIVO (para celulares) --- */
+@media (max-width: 768px) {
+    #content {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    header {
+        flex-direction: column;
+    }
+    nav a {
+        display: inline-block;
+        margin: 10px;
+    }
+}
+
+/* --- CARRUSEL DE IMÁGENES --- */
+.carousel {
+    max-width: 700px;
+    margin: 20px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.carousel img {
+    height: 400px;
+    object-fit: cover;
+}
+/* --- ESTILOS PARA LA MASCOTA FLOTANTE (Fixed Position) --- */
+
+#floating-mascot-container {
+    position: fixed;
+    bottom: 20px;       
+    right: 20px;        
+    z-index: 1000;      
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.modelo-3d-avatar-fixed {
+    width: 150px;       
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-top: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+}
+
+.modelo-3d-avatar-fixed:hover {
+    transform: scale(1.05);
+}
+
+.modelo-3d-avatar-fixed model-viewer {
+    width: 100%;
+    height: 100%;
+}
+
+.welcome-message-bubble {
+    background-color: #f04842; 
+    color: white;
+    padding: 10px 15px;
+    border-radius: 20px 20px 0 20px; 
+    font-size: 0.9rem;
+    font-weight: bold;
+    max-width: 250px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    opacity: 0.95; 
+}
+
+@media (max-width: 600px) {
+    #floating-mascot-container {
+        bottom: 10px;
+        right: 10px;
+    }
+    .modelo-3d-avatar-fixed {
+        width: 100px;
+        height: 100px;
+    }
+    .welcome-message-bubble {
+        max-width: 180px;
+        font-size: 0.75rem;
+        padding: 8px 12px;
+    }
+}
+
+/* --- ESTILOS ESPECÍFICOS PARA LA PÁGINA DE PRODUCTOS --- */
+
+.product-title-header {
+    color: #f04842;
+    font-weight: bold;
+    font-size: 1.8rem;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f6eee0;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.product-img {
+    height: 250px;
+    object-fit: contain;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.product-name {
+    min-height: 48px;
+    font-size: 0.95rem;
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.product-price {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+.product-price .price-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #1e1e2f;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.add-to-cart-btn {
+    background-color: #00bcd4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 25px;
+    transition: background-color 0.3s;
+    width: 100%;
+    max-width: 200px;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #00a0b0;
+    color: white;
+}
+
+.productos-page #content {
+    display: block;
+    max-width: none;
+    padding: 0;
+}
+
+.productos-page section.container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+nav a img[alt="Home Icon"] {
+    width: 25px;
+    height: 25px;
+}
+
+/* --- NUEVOS ESTILOS PARA EL POPUP DE SERVICIOS (A-FRAME) --- */
+
+.info-popup {
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,0.98);
+    padding: 20px;
+    max-width: 450px;
+    min-height: 200px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    text-align: center;
+    z-index: 200; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#popup-image {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.info-popup h4 {
+    margin-bottom: 10px;
+}
+
+.info-popup p {
+    font-size: 1rem;
+}
